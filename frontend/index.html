@@ -2822,13 +2822,17 @@
 
     const $ = (id) => document.getElementById(id);
 
+    const isLocalHost = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+    const API_BASE = isLocalHost ? "" : "https://werewolf-ph18.onrender.com";
+
     async function api(path, method = "GET", body = null) {
       const opts = { method, headers: {} };
       if (body !== null) {
         opts.headers["Content-Type"] = "application/json";
         opts.body = JSON.stringify(body);
       }
-      const res = await fetch(path, opts);
+      const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+      const res = await fetch(url, opts);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Có lỗi xảy ra");
       return data;
