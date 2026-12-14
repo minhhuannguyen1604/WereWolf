@@ -149,11 +149,11 @@ def main() -> None:
     frontend_dir = backend_dir.parent / "frontend"
     static_dir = frontend_dir if frontend_dir.is_dir() else backend_dir
     handler = functools.partial(WerewolfHandler, directory=str(static_dir))
-    url = f"http://{args.host}:{args.port}/game.html"
+    url = f"http://{args.host}:{args.port}/index.html"
 
     with ThreadingHTTPServer((args.host, args.port), handler) as httpd:
         print(f"Ma Sói Multiplayer đang chạy tại: {url}")
-        print(f"Xem bộ bài tại: http://{args.host}:{args.port}/index.html")
+        print(f"Xem bộ bài tại: http://{args.host}:{args.port}/roles.html")
         print("Nhấn Ctrl+C để dừng server.")
         if not args.no_open:
             webbrowser.open(url)

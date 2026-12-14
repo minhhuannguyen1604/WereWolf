@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Bài Ma Sói - Bách Khoa Vai Trò</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      --font-ui: "Inter", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      --bg: #09090C;
+      --surface: #121218;
+      --surface-2: #1B1B23;
+      --border: rgba(168, 139, 85, 0.25);
+      --gold: #A88B55;
+      --gold-bright: #C8AA72;
+      --text: #D8D0C2;
+      --muted: #77747A;
+      --crimson: #7A1822;
+
+      --villager: #4D6A8A;
+      --wolf: #7A1822;
+      --third: #70498A;
+      --transform: #9A6B2F;
+      --extra: #2F6F54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #09090C;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 20px 60px;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Moonlit Dark Fantasy Backdrop + Eerie Black Tree on the Right */
+    .atmo-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 72% 16%, #1f1118 0%, #0d0c12 48%, #09090C 100%);
+    }
+    .atmo-moon {
+      position: absolute;
+      top: 6%;
+      right: 16%;
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, #e6ddd0 0%, #b89f84 42%, #683b3e 78%, #2e1519 100%);
+      box-shadow: 0 0 90px rgba(168, 139, 85, 0.24), 0 0 180px rgba(122, 24, 34, 0.35);
+      opacity: 0.82;
+      animation: moonDrift 14s ease-in-out infinite alternate;
+    }
+    @keyframes moonDrift {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-8px) scale(1.02); }
+    }
+    .atmo-fog {
+      position: absolute;
+      inset: -15%;
+      background:
+        radial-gradient(ellipse at 25% 78%, rgba(122, 24, 34, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 78% 30%, rgba(168, 139, 85, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 85%, rgba(20, 20, 28, 0.5) 0%, transparent 65%);
+      animation: fogMove 22s ease-in-out infinite alternate;
+    }
+    @keyframes fogMove {
+      0% { transform: translate(-2%, 1%); }
+      100% { transform: translate(2%, -1.5%); }
+    }
+    .atmo-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 220px;
+      width: 100%;
+      opacity: 0.9;
+    }
+    .atmo-right-tree {
+      position: absolute;
+      right: -12px;
+      bottom: 0;
+      width: min(52vw, 540px);
+      height: min(92vh, 760px);
+      opacity: 0.96;
+      filter: drop-shadow(-8px 0 22px rgba(0, 0, 0, 0.9));
+    }
+    .tree-lantern-glow {
+      animation: lanternFlicker 3.4s ease-in-out infinite alternate;
+    }
+    @keyframes lanternFlicker {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    .atmo-vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 170px rgba(0, 0, 0, 0.92);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.9), 0 0 26px rgba(168, 139, 85, 0.28);
+    }
+
+    .stats {
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-style: italic;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(165deg, rgba(18, 18, 24, 0.92), rgba(11, 11, 15, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #09090C;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold-bright);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #09090C;
+      border-color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(165deg, rgba(24, 24, 32, 0.95) 0%, rgba(11, 11, 16, 0.98) 100%);
+      border: 1.5px solid rgba(168, 139, 85, 0.36);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(168, 139, 85, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(122, 24, 34, 0.28);
+    }
+
+    /* Khung ảnh cố định cùng kích thước / tỉ lệ cho mọi lá bài */
+    .card-image-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b0e14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-image-wrap img {
+      transform: scale(1.04);
+    }
+
+    .faction-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .faction-villager { background: rgba(59, 130, 246, 0.88); }
+    .faction-wolf { background: rgba(239, 68, 68, 0.88); }
+    .faction-third { background: rgba(168, 85, 247, 0.88); }
+    .faction-transform { background: rgba(245, 158, 11, 0.9); color: #111; }
+    .faction-extra { background: rgba(16, 185, 129, 0.88); }
+
+    .card-body {
+      padding: 12px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: calc(0.84rem * 1.45 * 3);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      font-size: 1rem;
+      grid-column: 1 / -1;
+    }
+
+    /* Modal xem chi tiết lá bài */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #0b0e14;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-content h2 {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      font-size: 1.65rem;
+      padding-right: 28px;
+    }
+
+    .modal-faction {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .modal-desc {
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @media (max-width: 620px) {
+      .modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-img-wrap {
+        max-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmo-backdrop" aria-hidden="true">
+    <div class="atmo-moon"></div>
+    <div class="atmo-fog"></div>
+    <!-- Distant Dark Forest Horizon -->
+    <svg class="atmo-horizon" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path fill="#060609" d="M0,220 L0,165 L50,130 L95,168 L155,118 L210,168 L280,138 L345,172 L430,126 L495,170 L585,134 L650,174 L745,122 L815,170 L910,140 L985,174 L1080,130 L1160,172 L1260,136 L1350,170 L1440,145 L1440,220 Z"/>
+    </svg>
+    <!-- Eerie Twisted Black Tree on the Right -->
+    <svg class="atmo-right-tree" viewBox="0 0 500 720" preserveAspectRatio="xMaxYMax meet">
+      <path fill="#040406" d="M460,720 L452,610 Q442,510 412,430 Q385,360 398,270 Q408,210 385,160 L372,115 L360,145 Q342,102 310,68 L302,74 Q328,112 342,155 Q310,135 268,125 L262,135 Q306,154 338,182 Q295,198 238,188 L235,198 Q296,214 345,212 Q368,265 362,330 Q320,285 256,268 L250,278 Q312,302 355,365 Q315,355 270,368 L274,378 Q322,374 364,398 Q386,478 394,580 L382,720 Z"/>
+      <!-- Twisted Secondary Branches -->
+      <path stroke="#040406" stroke-width="5" fill="none" stroke-linecap="round" d="M350,180 Q285,148 212,158 M315,275 Q245,240 185,258 M360,295 Q428,248 485,255"/>
+      <!-- Perched Raven -->
+      <path fill="#030305" d="M236,156 Q242,140 252,144 L260,140 L254,148 Q258,158 246,164 L238,168 Z"/>
+      <!-- Hanging Iron Lantern on Branch -->
+      <line x1="286" y1="252" x2="286" y2="286" stroke="#181820" stroke-width="2"/>
+      <rect x="278" y="286" width="16" height="24" rx="2" fill="#09090C" stroke="#A88B55" stroke-width="1.2"/>
+      <circle class="tree-lantern-glow" cx="286" cy="298" r="5" fill="#A88B55"/>
+      <circle class="tree-lantern-glow" cx="286" cy="298" r="24" fill="rgba(168,139,85,0.16)"/>
+    </svg>
+    <div class="atmo-vignette"></div>
+  </div>
+  <div class="container">
+    <header>
+      <h1>Bách Khoa Ma Sói</h1>
+      <p class="stats" id="stats">Đang tải dữ liệu...</p>
+      <div style="margin-top: 14px;">
+        <a href="index.html" style="display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--gold); color: #09090C; font-family: var(--font-ui); font-weight: 700; text-decoration: none; font-size: 0.9rem; box-shadow: 0 4px 18px rgba(168,139,85,0.35);">
+          Chơi Ma Sói Online (Tạo / Vào Phòng) →
+        </a>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm tên vai trò hoặc kỹ năng..." />
+      </div>
+      <div class="filters" id="filterContainer"></div>
+    </section>
+
+    <main class="grid" id="cardGrid"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <span class="modal-faction" id="modalFaction"></span>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+  "total_cards": 43,
+  "Dân làng": {
+    "faction": "Phe dân làng",
+    "image": "img/dan_lang.jpg",
+    "description": "Không có chức năng đặc biệt. Sử dụng suy luận và thảo luận vào ban ngày để tìm ra và treo cổ Ma sói. Bị loại nếu bị Ma sói cắn vào ban đêm hoặc bị dân làng treo cổ vào ban ngày."
+  },
+  "Tiên tri": {
+    "faction": "Phe dân làng",
+    "image": "img/tien_tri.jpg",
+    "description": "Mỗi đêm thức dậy để soi một người chơi và biết người đó có phải là Ma sói hay không (hoặc biết đúng vai trò tùy luật bàn). Cần khéo léo dẫn dắt dân làng tìm ra Sói mà không để lộ thân phận quá sớm."
+  },
+  "Bảo vệ": {
+    "faction": "Phe dân làng",
+    "image": "img/bao_ve.jpg",
+    "description": "Mỗi đêm thức dậy chọn một người để bảo vệ khỏi bị Ma sói cắn (có thể tự bảo vệ mình). Không được bảo vệ cùng một người trong 2 đêm liên tiếp. Khả năng bảo vệ không ngăn được cái chết do thuốc độc của Phù thủy."
+  },
+  "Thợ săn": {
+    "faction": "Phe dân làng",
+    "image": "img/tho_san.jpg",
+    "description": "Bất cứ khi nào bị loại (bị Ma sói cắn vào ban đêm hoặc bị treo cổ vào ban ngày), Thợ săn được quyền lập tức chọn một người chơi còn sống để bắn chết theo mình."
+  },
+  "Phù thủy": {
+    "faction": "Phe dân làng",
+    "image": "img/phu_thuy.jpg",
+    "description": "Sở hữu 2 lọ thuốc dùng một lần: 1 lọ thuốc cứu để cứu nạn nhân bị Ma sói cắn trong đêm (nếu Bảo vệ đã cứu đúng người đó thì Quản trò báo không ai chết) và 1 lọ thuốc độc để giết một người chơi bất kỳ vào ban đêm. Có thể dùng cả 2 lọ trong cùng một đêm; sau khi dùng hết chức năng nào sẽ mất chức năng đó, nhưng vẫn được gọi dậy mỗi đêm để biết ai bị cắn."
+  },
+  "Cupid (Thần tình yêu)": {
+    "faction": "Phe dân làng",
+    "image": "img/cupid.jpg",
+    "description": "Đêm đầu tiên chọn 2 người chơi bất kỳ (có thể tự chọn mình) để ghép thành Cặp đôi yêu nhau. Hai người này thức dậy nhận mặt nhau. Nếu 1 trong 2 người chết, người còn lại lập tức chết theo. Nếu 2 người thuộc 2 phe đối địch (như Sói và Dân), họ trở thành Phe thứ 3 với mục tiêu là 2 người duy nhất còn sống sót."
+  },
+  "Cảnh sát trưởng (Trưởng làng)": {
+    "faction": "Vai trò bổ sung",
+    "image": "img/canh_sat_truong.png",
+    "description": "Vai trò công khai bổ sung do cả làng bầu chọn, bất kỳ người chơi nào cũng có thể giữ song song với lá bài nhân vật của mình. Phiếu treo cổ của Cảnh sát trưởng được tính là 2 phiếu (và có quyền quyết định khi hòa phiếu). Khi chết, Cảnh sát trưởng chuyển quyền này lại cho một người chơi còn sống khác."
+  },
+  "Cô bé": {
+    "faction": "Phe dân làng",
+    "image": "img/co_be.jpg",
+    "description": "Được quyền lén hé mắt nhìn trộm khi Ma sói thức dậy vào ban đêm để nhận diện ai là Sói. Phải hết sức khéo léo vì nếu bị Ma sói phát hiện, Cô bé có thể bị Sói nhắm giết ngay lập tức."
+  },
+  "Sói thường": {
+    "faction": "Phe sói",
+    "image": "img/ma_soi.jpg",
+    "description": "Mỗi đêm thức dậy cùng các Ma sói khác để thống nhất cắn một người chơi không phải Sói. Ban ngày đóng giả làm Dân làng để tránh bị nghi ngờ. Phe Sói thắng khi tiêu diệt hết Phe dân làng (hoặc có số lượng ngang bằng/áp đảo Dân làng tùy luật bàn)."
+  },
+  "Nửa người nửa sói": {
+    "faction": "Phe biến đổi",
+    "image": "img/nua_nguoi_nua_soi.jpg",
+    "description": "Ban đầu thuộc Phe dân làng. Nếu bị Ma sói cắn vào ban đêm, nhân vật này sẽ không chết mà hóa thành Ma sói và chuyển sang Phe sói."
+  },
+  "Sói trắng": {
+    "faction": "Phe thứ 3",
+    "image": "img/soi_trang.jpg",
+    "description": "Mỗi đêm thức dậy cùng Sói thường để chọn nạn nhân. Tuy nhiên, cứ 2 đêm một lần, Sói trắng được thức dậy riêng sau đó và có quyền giết 1 con Sói khác. Sói trắng chỉ thắng khi trở thành người duy nhất còn sống sót trong làng."
+  },
+  "Ăn trộm": {
+    "faction": "Phe biến đổi",
+    "image": "img/an_trom.png",
+    "description": "Khi đưa Ăn trộm vào ván, cần thêm 2 lá bài nhân vật dư đặt úp ở giữa bàn. Đêm đầu tiên, Ăn trộm xem 2 lá bài này và chọn 1 lá làm vai trò của mình cho cả ván. Nếu cả 2 lá đều là Sói (hoặc có ít nhất 1 lá là Sói theo biến thể phổ biến tại Việt Nam), Ăn trộm bắt buộc phải chọn Sói."
+  },
+  "Thằng ngốc": {
+    "faction": "Phe dân làng",
+    "image": "img/thang_ngoc.jpg",
+    "description": "Nếu bị dân làng bỏ phiếu treo cổ vào ban ngày, Thằng ngốc lật bài lên, được tha mạng và tiếp tục sống nhưng mất vĩnh viễn quyền bỏ phiếu. Nếu đang giữ chức Cảnh sát trưởng thì phải chuyển quyền (hoặc mất chức tùy luật). Vẫn bị loại bình thường nếu bị Sói cắn, Thợ săn bắn hoặc Phù thủy đầu độc."
+  },
+  "Già làng": {
+    "faction": "Phe dân làng",
+    "image": "img/gia_lang.jpg",
+    "description": "Có 2 mạng trước đòn tấn công của Ma sói (chỉ chết ở lần thứ 2 bị Sói cắn). Chết ngay lập tức nếu bị treo cổ, bị Thợ săn bắn hoặc bị Phù thủy đầu độc; nếu bị loại bởi chính Phe dân làng (treo cổ, Thợ săn hoặc Phù thủy), toàn bộ Phe dân làng sẽ mất vĩnh viễn chức năng đặc biệt."
+  },
+  "Người thế thân": {
+    "faction": "Phe dân làng",
+    "image": "img/nguoi_the_than.jpg",
+    "description": "Nếu lượt bỏ phiếu treo cổ ban ngày kết thúc với kết quả hòa, Người thế thân sẽ tự động bị loại thay. Trước khi rời ván, Người thế thân được quyền chỉ định những người chơi nào được phép tham gia bỏ phiếu vào ngày hôm sau."
+  },
+  "Người thổi sáo": {
+    "faction": "Phe thứ 3",
+    "image": "img/nguoi_thoi_sao.jpg",
+    "description": "Mỗi đêm thức dậy thôi miên 2 người chơi. Sau đó tất cả những người đã bị thôi miên được gọi dậy để nhận mặt nhau. Người thổi sáo lập tức chiến thắng khi toàn bộ người chơi còn sống khác đều đã bị thôi miên."
+  },
+  "Kẻ đốt nhà": {
+    "faction": "Phe dân làng",
+    "image": "img/ke_dot_nha.jpeg",
+    "description": "Dùng một lần duy nhất trong ván (chơi cùng các ngôi nhà trong bản The Village): chọn đốt 1 ngôi nhà vào ban đêm. Sáng hôm sau ngôi nhà bị loại bỏ và chủ nhà trở thành Người vô gia cư. Nếu nạn nhân bị Sói cắn đêm đó sống trong ngôi nhà bị đốt, nạn nhân sẽ sống sót còn con Sói đầu tiên ngồi bên tay phải nạn nhân sẽ chết thay."
+  },
+  "Con quạ": {
+    "faction": "Phe dân làng",
+    "image": "img/con_qua.png",
+    "description": "Cuối mỗi đêm chọn 1 người chơi mà mình nghi là Sói để đánh dấu/đặt lời nguyền. Người đó tự động chịu sẵn 2 phiếu treo cổ vào sáng hôm sau. Trong bản mở rộng The Village, Con quạ có thể chỉ định Chủ quán rượu (kể cả khi còn miễn dịch) nhưng không thể chỉ định Người vô gia cư."
+  },
+  "Hai chị em": {
+    "faction": "Phe dân làng",
+    "image": "img/hai_chi_em.png",
+    "description": "Hai Dân làng không có chức năng đặc biệt, được thức dậy cùng nhau vào đêm đầu tiên để nhận mặt và tin tưởng lẫn nhau."
+  },
+  "Ba anh em": {
+    "faction": "Phe dân làng",
+    "image": "img/ba_anh_em.png",
+    "description": "Ba Dân làng không có chức năng đặc biệt, được thức dậy cùng nhau vào đêm đầu tiên để nhận mặt, tin tưởng và phối hợp với nhau."
+  },
+  "Thiên sứ": {
+    "faction": "Phe thứ 3",
+    "image": "img/thien_su.png",
+    "description": "Lập tức chiến thắng toàn bộ ván chơi nếu bị treo cổ ngay ngày đầu tiên hoặc bị Sói cắn chết ngay đêm đầu tiên. Nếu sống sót qua vòng đầu tiên, Thiên sứ mất điều kiện thắng này và trở thành Dân làng bình thường."
+  },
+  "Thẩm phán lắp bắp": {
+    "faction": "Phe dân làng",
+    "image": "img/tham_phan_lap_bap.png",
+    "description": "Đêm đầu tiên thống nhất một ám hiệu bí mật với Quản trò. Một lần duy nhất trong ván vào ban ngày, sau khi kết thúc một lượt treo cổ, Thẩm phán có thể ra ám hiệu để mở ngay lượt bỏ phiếu treo cổ thứ hai liên tiếp mà không cần tranh luận."
+  },
+  "Hiệp sĩ kiếm gỉ": {
+    "faction": "Phe dân làng",
+    "image": "img/hiep_si_kiem_gi.png",
+    "description": "Nếu bị Ma sói cắn chết vào ban đêm, Hiệp sĩ chết nhưng con Sói đầu tiên ngồi bên tay trái Hiệp sĩ sẽ bị nhiễm độc uốn ván và chết vào đêm tiếp theo (Quản trò công bố vào sáng hôm sau nữa)."
+  },
+  "Cáo": {
+    "faction": "Phe dân làng",
+    "image": "img/cao.png",
+    "description": "Mỗi đêm chọn một nhóm 3 người chơi ngồi liền kề nhau. Nếu trong 3 người có ít nhất 1 Ma sói, Quản trò ra hiệu xác nhận và Cáo giữ nguyên năng lực. Nếu không có Ma sói nào, Cáo mất vĩnh viễn năng lực."
+  },
+  "Người thuần phục gấu": {
+    "faction": "Phe dân làng",
+    "image": "img/nguoi_thuan_phuc_gau.png",
+    "description": "Mỗi buổi sáng, nếu ít nhất 1 trong 2 người chơi còn sống ngồi ngay sát cạnh Người thuần phục gấu là Ma sói, Quản trò sẽ gầm lên (hoặc ra dấu) báo hiệu có Sói ở bên cạnh."
+  },
+  "Diễn viên": {
+    "faction": "Phe dân làng",
+    "image": "img/dien_vien.png",
+    "description": "Trước khi chia bài, 3 lá chức năng Dân làng bổ sung được đặt ngửa ở giữa bàn. Trong 3 đêm đầu tiên, mỗi đêm Diễn viên có thể chọn 1 trong 3 lá đó để dùng năng lực đến đêm hôm sau rồi bỏ lá đó đi. Sau khi dùng hết, Diễn viên trở thành Dân thường."
+  },
+  "Người đầy tớ tận tụy": {
+    "faction": "Phe biến đổi",
+    "image": "img/nguoi_day_to_tan_tuy.jpg",
+    "description": "Trước khi người bị làng bỏ phiếu treo cổ lật lá bài nhân vật, Người đầy tớ tận tụy có thể lật bài của mình để tráo đổi vai trò với nạn nhân đó, tiếp tục chơi bằng vai trò và phe bí mật của họ đến hết ván."
+  },
+  "Thành viên giáo phái": {
+    "faction": "Phe thứ 3",
+    "image": "img/thanh_vien_giao_phai.jpg",
+    "description": "Trước khi bắt đầu ván, Quản trò chia làng thành 2 nhóm công khai theo một đặc điểm rõ ràng (như giới tính, độ tuổi, đeo kính...). Thành viên giáo phái thuộc 1 trong 2 nhóm và lập tức chiến thắng nếu toàn bộ người chơi ở nhóm đối địch bị loại."
+  },
+  "Đứa trẻ hoang dã": {
+    "faction": "Phe biến đổi",
+    "image": "img/dua_tre_hoang_da.png",
+    "description": "Ban đầu thuộc Phe dân làng và bí mật chọn 1 người làm hình mẫu vào đêm đầu tiên. Nếu người hình mẫu đó bị loại vào bất kỳ lúc nào trong ván, Đứa trẻ hoang dã lập tức biến thành Ma sói và gia nhập Phe sói."
+  },
+  "Sói lớn xấu xa": {
+    "faction": "Phe sói",
+    "image": "img/soi_lon_xau_xa.png",
+    "description": "Mỗi đêm thức dậy cùng bầy Sói. Chừng nào chưa có bất kỳ con Sói nào bị loại (bao gồm Đứa trẻ hoang dã hoặc Bán Sói đã hóa Sói), Sói lớn xấu xa được thức dậy riêng thêm một lần nữa mỗi đêm để ăn thịt thêm 1 nạn nhân."
+  },
+  "Người cha của sói": {
+    "faction": "Phe sói",
+    "image": "img/nguoi_cha_cua_soi.jpg",
+    "description": "Mỗi đêm thức dậy cùng bầy Sói. Một lần duy nhất trong ván, thay vì để nạn nhân bị Sói cắn chết, có thể lây nhiễm biến người đó sống sót và bí mật trở thành Ma sói."
+  },
+  "Bà đồng": {
+    "faction": "Phe dân làng",
+    "image": "img/ba_dong.jpg",
+    "description": "Dùng kèm 5 lá Gọi hồn (Spiritualism) từ bản Trăng Non (New Moon). Tối đa 5 lần trong ván, thức dậy vào ban đêm để chọn 1 trong 4 câu hỏi trên lá Gọi hồn và chỉ định 1 người chơi còn sống. Sáng hôm sau, người được chỉ định đọc lớn câu hỏi đó, và người chết đầu tiên trong ván chỉ được trả lời 'CÓ' hoặc 'KHÔNG'."
+  },
+  "Cảnh sát": {
+    "faction": "Vai trò bổ sung",
+    "image": "img/canh_sat.jpg",
+    "description": "Vai trò công khai bổ sung do Cảnh sát trưởng bổ nhiệm (không được tự bổ nhiệm mình), dùng kèm các lá Sự kiện (Event) của bản Trăng Non. Mỗi sáng có thể đọc lớn 1 lá Sự kiện như thông báo cho cả làng. Cảnh sát trưởng có thể bãi chức và chọn Cảnh sát mới bất cứ lúc nào từ sau thông báo đến trước khi làng bỏ phiếu."
+  },
+  "Nguyệt Nữ": {
+    "faction": "Phe dân làng",
+    "image": "img/nguyet_nu.png",
+    "description": "Mỗi đêm thức dậy chọn 1 người chơi để vô hiệu hóa kỹ năng của người đó trong suốt đêm đó. Không thể vô hiệu hóa khả năng của Bảo vệ và các kỹ năng áp dụng vào ban ngày."
+  },
+  "Thầy thôi miên": {
+    "faction": "Phe dân làng",
+    "image": "img/thay_thoi_mien.png",
+    "description": "Mỗi đêm thức dậy chọn 1 người để mê hoặc. Nếu đêm đó Thầy thôi miên chết, người bị mê hoặc sẽ chết thay. Không được chọn cùng một người trong 2 đêm liên tiếp."
+  },
+  "Dược sĩ": {
+    "faction": "Phe dân làng",
+    "image": "img/duoc_si.png",
+    "description": "Sở hữu 2 bình dùng một lần vào ban đêm: Bình thuốc mê khiến 1 người chơi mất quyền biểu quyết và không được nói chuyện trong 1 ngày; Bình hồi phục giúp cứu sống 1 người nếu chọn đúng người bị Phù thủy đầu độc trong đêm đó."
+  },
+  "Người múa rối": {
+    "faction": "Phe dân làng",
+    "image": "img/nguoi_mua_roi.png",
+    "description": "Một lần duy nhất trong ván vào ban đêm, có thể chuyển hướng mục tiêu bị Ma sói ăn thịt sang một người khác theo ý mình — thậm chí có thể buộc Sói ăn thịt một con Sói khác."
+  },
+  "Sát thủ": {
+    "faction": "Phe dân làng",
+    "image": "img/sat_thu.png",
+    "description": "Cứ mỗi 2 đêm, nếu tổng số phiếu ban ngày từng bầu vào Sát thủ đạt 4 phiếu, Sát thủ được quyền chỉ định giết 1 người chơi."
+  },
+  "Kị sĩ": {
+    "faction": "Phe dân làng",
+    "image": "img/ki_si.png",
+    "description": "Một lần duy nhất vào ban ngày trước khi treo cổ, được lật bài và chỉ định 1 người chơi. Quản trò công bố người đó có phải Ma sói hay không: nếu là Sói thì con Sói đó chết và ngày kết thúc ngay lập tức; nếu không phải Sói thì Kị sĩ chết và ngày tiếp tục."
+  },
+  "Người gọi hồn": {
+    "faction": "Phe dân làng",
+    "image": "img/nguoi_goi_hon.png",
+    "description": "Có thể giao tiếp với người chết gần nhất trong làng. Mỗi đêm, Quản trò gọi Người gọi hồn dậy và yêu cầu người chết gần nhất chỉ tay vào người họ nghi ngờ nhất mà không được phép nói bất kỳ lời nào."
+  },
+  "Sói lửa": {
+    "faction": "Phe sói",
+    "image": "img/soi_lua.png",
+    "description": "Khi có ít nhất 1 Sói chết, vào đêm tiếp theo Sói lửa có thể chọn 1 người chơi làm mất vĩnh viễn năng lực đặc biệt. Khi có ít nhất 2 Sói chết, Sói lửa được thực hiện chức năng này thêm 1 lần nữa."
+  },
+  "Ảnh tử": {
+    "faction": "Phe biến đổi",
+    "image": "img/anh_tu.png",
+    "description": "Đêm đầu tiên bí mật chọn 1 người chơi. Chừng nào người được chọn còn sống, Ảnh tử có điều kiện thắng giống Phe dân làng. Nếu người đó chết, Ảnh tử lấy lá bài và trở thành nhân vật đó cho đến hết ván."
+  },
+  "Kẻ báo thù": {
+    "faction": "Phe biến đổi",
+    "image": "img/ke_bao_thu.png",
+    "description": "Đêm đầu tiên chọn theo Phe sói hoặc Phe dân làng. Vào đêm Kẻ báo thù bị chết, được chọn 1 người chơi: nếu Kẻ báo thù theo Phe sói và mục tiêu là Dân thì mục tiêu chết ngay; nếu theo Phe dân làng và mục tiêu là Sói thì mục tiêu chết ngay."
+  }
+};
+
+    const FACTION_CLASS = {
+      "Phe dân làng": "faction-villager",
+      "Phe sói": "faction-wolf",
+      "Phe thứ 3": "faction-third",
+      "Phe biến đổi": "faction-transform",
+      "Vai trò bổ sung": "faction-extra"
+    };
+
+    let allRoles = [];
+    let activeFaction = "Tất cả";
+    let searchTerm = "";
+
+    const cardGrid = document.getElementById("cardGrid");
+    const statsEl = document.getElementById("stats");
+    const filterContainer = document.getElementById("filterContainer");
+    const searchInput = document.getElementById("searchInput");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalFaction = document.getElementById("modalFaction");
+    const modalDesc = document.getElementById("modalDesc");
+
+    async function loadData() {
+      let data;
+      try {
+        const res = await fetch("werewolf_roles-v2.json");
+        if (!res.ok) throw new Error("Fetch failed");
+        data = await res.json();
+      } catch {
+        data = FALLBACK_DATA;
+      }
+
+      allRoles = Object.entries(data)
+        .filter(([key, val]) => key !== "total_cards" && val && typeof val === "object")
+        .map(([name, info]) => ({ name, ...info }));
+
+      const total = data.total_cards ?? allRoles.length;
+      statsEl.textContent = `Tổng số: ${total} lá bài`;
+
+      renderFilters();
+      renderCards();
+    }
+
+    function renderFilters() {
+      const factions = ["Tất cả", ...new Set(allRoles.map((r) => r.faction))];
+      filterContainer.innerHTML = "";
+
+      factions.forEach((faction) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (faction === activeFaction ? " active" : "");
+        btn.textContent = faction;
+        btn.addEventListener("click", () => {
+          activeFaction = faction;
+          renderFilters();
+          renderCards();
+        });
+        filterContainer.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = allRoles.filter((role) => {
+        const matchFaction = activeFaction === "Tất cả" || role.faction === activeFaction;
+        const matchSearch =
+          !q ||
+          role.name.toLowerCase().includes(q) ||
+          role.description.toLowerCase().includes(q);
+        return matchFaction && matchSearch;
+      });
+
+      statsEl.textContent = `Hiển thị ${filtered.length} / ${allRoles.length} lá bài`;
+
+      if (filtered.length === 0) {
+        cardGrid.innerHTML = '<div class="empty-state">Không tìm thấy lá bài phù hợp.</div>';
+        return;
+      }
+
+      cardGrid.innerHTML = "";
+      filtered.forEach((role) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const fClass = FACTION_CLASS[role.faction] || "faction-villager";
+
+        card.innerHTML = `
+          <div class="card-image-wrap">
+            <img src="${role.image}" alt="${role.name}" loading="lazy" />
+            <span class="faction-badge ${fClass}">${role.faction}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title" title="${role.name}">${role.name}</h2>
+            <p class="card-desc">${role.description}</p>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(role));
+        cardGrid.appendChild(card);
+      });
+    }
+
+    function openModal(role) {
+      modalImg.src = role.image;
+      modalImg.alt = role.name;
+      modalTitle.textContent = role.name;
+      modalFaction.textContent = role.faction;
+      modalFaction.className = "modal-faction " + (FACTION_CLASS[role.faction] || "faction-villager");
+      modalDesc.textContent = role.description;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderCards();
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
